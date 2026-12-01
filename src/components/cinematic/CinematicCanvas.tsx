@@ -3,7 +3,10 @@
 
 import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import EnergySphere from "@/components/scenes/hero/EnergySphere";
+
+import EnergyWaves from "@/components/scenes/hero/EnergyWaves";
+import AmbientParticles from "@/components/scenes/hero/AmbientParticles";
+import CinematicEffects from "./CinematicEffects";
 
 export default function CinematicCanvas() {
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -13,7 +16,9 @@ export default function CinematicCanvas() {
       "(prefers-reduced-motion: reduce)"
     );
 
-    const update = () => setReducedMotion(media.matches);
+    const update = () => {
+      setReducedMotion(media.matches);
+    };
 
     update();
 
@@ -25,46 +30,40 @@ export default function CinematicCanvas() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="h-full w-full">
-
+    <div
+      aria-hidden="true"
+      className="pointer-events-none h-full w-full"
+    >
       <Canvas
         dpr={[1, 1.5]}
         frameloop={reducedMotion ? "demand" : "always"}
         camera={{
-          position: [0, 0, 7],
+          position: [0, 0, 8],
           fov: 45,
         }}
         gl={{
           alpha: true,
           antialias: true,
+          powerPreference: "high-performance",
         }}
-        fallback={
-          <div className="flex h-full items-center justify-center">
-            <div className="aspect-square w-2/3 rounded-full bg-gradient-to-br from-green-100 via-emerald-200 to-cyan-200" />
-          </div>
-        }
+        fallback={<div />}
       >
-        <ambientLight intensity={1.6} />
+        <ambientLight intensity={1.5} />
 
-        <directionalLight
-          position={[5, 5, 5]}
-          intensity={2.5}
-          color="#FFFFFF"
-        />
+        <group
+          position={[0, -0.3, 0]}
+          rotation={[0, 0, -0.25]}
+        >
+          <EnergyWaves
+            reducedMotion={reducedMotion}
+          />
 
-        <pointLight
-          position={[-3, 2, 2]}
-          intensity={8}
-          color="#39A900"
-        />
-
-        <pointLight
-          position={[3, -2, 2]}
-          intensity={6}
-          color="#0891B2"
-        />
-
-        <EnergySphere reducedMotion={reducedMotion} />
+          <AmbientParticles
+            count={500}
+            reducedMotion={reducedMotion}
+          />
+        </group>
+        <CinematicEffects />
       </Canvas>
     </div>
   );

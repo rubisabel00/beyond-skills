@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -16,10 +15,18 @@ export default function MainNavbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/60 bg-white/75 backdrop-blur-xl">
+    <header
+      className="fixed left-4 right-4 top-4 z-50
+    rounded-full
+    border border-white/70
+    bg-white/65
+    backdrop-blur-2xl
+    shadow-[0_8px_32px_rgba(15,23,42,0.07)]
+    lg:left-8 lg:right-8"
+    >
       <nav
         aria-label="Navegación principal"
-        className="mx-auto flex h-[88px] max-w-[1680px] items-center justify-between px-6 lg:px-12"
+        className="mx-auto flex h-[72px] max-w-[1680px] items-center justify-between px-6 lg:px-10"
       >
         <a href="#inicio" className="flex items-center gap-3">
           <Orbit size={38} className="text-[#15803D]" />
@@ -64,7 +71,10 @@ export default function MainNavbar() {
       {isOpen && (
         <div
           id="mobile-menu"
-          className="flex flex-col gap-5 bg-white p-6 lg:hidden"
+          className="flex flex-col gap-5
+  rounded-b-3xl
+  bg-white/95 p-6
+  lg:hidden"
         >
           {links.map((link) => (
             <a
