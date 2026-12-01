@@ -1,10 +1,8 @@
-
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 
 export default function HeroContent() {
   return (
     <div className="relative z-10 flex flex-col items-start">
-
       <span
         data-reveal
         className="mb-6 text-xs font-semibold uppercase tracking-[0.25em] text-[#15803D]"
@@ -17,7 +15,18 @@ export default function HeroContent() {
           EL FUTURO ES
         </span>
 
-        <span data-reveal className="mt-2 block text-[#15803D]">
+        <span
+          data-reveal
+          className="
+    mt-2 block
+    bg-gradient-to-r
+    from-[#166534]
+    via-[#15803D]
+    to-[#39A900]
+    bg-clip-text
+    text-transparent
+  "
+        >
           HUMANO.
         </span>
       </h1>
@@ -26,15 +35,14 @@ export default function HeroContent() {
         data-reveal
         className="mt-8 max-w-xl text-lg leading-relaxed text-[#475569] lg:text-xl"
       >
-        Desarrolla tus habilidades blandas a través de
-        experiencias inmersivas que conectan la tecnología
-        con tu potencial humano.
+        Desarrolla tus habilidades blandas a través de experiencias inmersivas
+        que conectan la tecnología con tu potencial humano.
       </p>
 
       <div data-reveal className="mt-10 flex flex-wrap gap-4">
         <a
           href="#potencial"
-          className="flex items-center gap-2 rounded-full bg-[#15803D] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#166534]"
+          className="cinematic-button flex items-center gap-2 rounded-full bg-[#15803D] px-7 py-4 font-semibold text-white transition-colors hover:bg-[#166534]"
         >
           Explorar experiencia
           <ArrowUpRight size={20} />
@@ -42,7 +50,7 @@ export default function HeroContent() {
 
         <a
           href="#tecnologia"
-          className="flex items-center gap-2 rounded-full border border-[#15803D] px-7 py-4 font-semibold text-[#15803D] transition-colors hover:bg-green-50"
+          className="cinematic-button flex items-center gap-2 rounded-full border border-[#15803D] px-7 py-4 font-semibold text-[#15803D] transition-colors hover:bg-green-50"
         >
           Conocer el proyecto
           <ArrowDown size={18} />
