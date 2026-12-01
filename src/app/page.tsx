@@ -48,9 +48,12 @@ export default function Home() {
             key={scene.id}
             id={scene.id}
             className={`flex min-h-[100svh] scroll-mt-[88px] flex-col items-center justify-center px-6 text-center ${
-              index % 2 === 0
-                ? "bg-white"
-                : "bg-[#EAF4FA]"
+              index  === 0
+                ? 
+                  "bg-[#F8FAFC]"
+                : index % 2 === 0
+                  ? "bg-white"
+                  : "bg-[#EAF4FA]"
             }`}
           >
             <span className="mb-6 text-sm font-semibold tracking-[0.2em] text-[#15803D]">

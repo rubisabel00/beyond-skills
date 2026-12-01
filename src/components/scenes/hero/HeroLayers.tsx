@@ -68,18 +68,20 @@ export default function HeroLayers() {
             src="/images/hero/hero-character.webp"
             alt=""
             fill
+            loading="eager"
+            fetchPriority="high"
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="object-contain object-right-bottom"
           />
         </div>
       </div>
-<div
-  className="
+      <div
+        className="
     pointer-events-none
     absolute inset-0 z-[3]
   "
-  style={{
-    background: `
+        style={{
+          background: `
       radial-gradient(
         ellipse at 68% 18%,
         rgba(255,255,230,0.12),
@@ -91,8 +93,8 @@ export default function HeroLayers() {
         transparent 40%
       )
     `,
-  }}
-/>
+        }}
+      />
       {/* Degradado inferior */}
       <div
         className="absolute inset-x-0 bottom-0 z-[3] h-28"

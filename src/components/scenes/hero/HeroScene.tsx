@@ -12,9 +12,12 @@ import { ArrowDown } from "lucide-react";
 
 import HeroContent from "./HeroContent";
 import HeroLayers from "./HeroLayers";
-import { useMouseParallax } from "@/hooks/useMouseParallax";
+
+import SceneTransition from "@/components/cinematic/transitions/SceneTransition";
 
 import { createHeroTimeline } from "@/animations/hero.timeline";
+
+import { useMouseParallax } from "@/hooks/useMouseParallax";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -28,65 +31,38 @@ const CinematicCanvas = dynamic(
 
 export default function HeroScene() {
   const container = useRef<HTMLElement>(null);
+
   useMouseParallax(container);
 
   useGSAP(
     () => {
-      if (!container.current) return;
+      const element = container.current;
+
+      if (!element) return;
 
       const media = gsap.matchMedia();
 
+      // Animaciones de entrada
       media.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!container.current) return;
-
-        // Animaciones de entrada
         const intro = gsap.timeline({
           defaults: {
             ease: "power3.out",
           },
         });
 
-        intro
-          .from("[data-parallax-background]", {
-            opacity: 0,
-            duration: 1.4,
-          })
-          .from(
-            "[data-parallax-character]",
-            {
-              x: 80,
-              opacity: 0,
-              duration: 1.6,
-            },
-            0.2,
-          )
-          .from(
-            "[data-reveal]",
-            {
-              y: 30,
-              opacity: 0,
-              duration: 0.9,
-              stagger: 0.15,
-            },
-            0.3,
-          )
-          .from(
-            "[data-parallax-energy]",
-            {
-              opacity: 0,
-              duration: 1.5,
-            },
-            0.8,
-          );
+        intro.from("[data-reveal]", {
+          y: 30,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+        });
       });
 
-      // Parallax únicamente en escritorio
+      // Transición cinematográfica en escritorio
       media.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          if (!container.current) return;
-
-          createHeroTimeline(container.current);
+          createHeroTimeline(element);
         },
       );
 
@@ -105,30 +81,32 @@ export default function HeroScene() {
       ref={container}
       className="
         relative isolate flex
-        min-h-[100svh] items-center
-        overflow-hidden bg-[#F8FAFC]
+        min-h-[100svh]
+        items-center overflow-hidden
+        bg-[#F8FAFC]
         pt-[88px]
       "
     >
-      {/* Paisaje y personaje de escritorio */}
+      {/* CAPA 01: Paisaje y personaje */}
       <HeroLayers />
 
-      {/* Efectos tridimensionales */}
+      {/* CAPA 02: Energía tridimensional */}
       <div
         data-parallax-energy
         className="
-    pointer-events-none absolute
-    bottom-0 right-0 z-[4]
-    hidden h-full w-[60%]
-    lg:block
-  "
+          pointer-events-none
+          absolute bottom-0 right-0
+          z-[4] hidden
+          h-full w-[60%]
+          lg:block
+        "
       >
         <div data-mouse-energy className="relative h-full w-full">
           <CinematicCanvas />
         </div>
       </div>
 
-      {/* Contenido principal */}
+      {/* CAPA 03: Contenido HTML */}
       <div
         className="
           relative z-10 mx-auto grid
@@ -143,11 +121,12 @@ export default function HeroScene() {
           <HeroContent />
         </div>
 
-        {/* Personaje para dispositivos móviles */}
+        {/* Personaje móvil */}
         <div
           className="
-            relative mx-auto h-[400px]
-            w-full max-w-[500px]
+            relative mx-auto
+            h-[400px] w-full
+            max-w-[500px]
             lg:hidden
           "
         >
@@ -155,6 +134,7 @@ export default function HeroScene() {
             src="/images/hero/hero-character.webp"
             alt=""
             fill
+            loading="eager"
             sizes="(max-width: 1023px) 100vw, 1px"
             className="object-contain object-bottom"
           />
@@ -169,12 +149,15 @@ export default function HeroScene() {
           </div>
         </div>
 
-        {/* Espacio reservado para el personaje */}
         <div className="hidden lg:block" />
       </div>
 
-      {/* Indicador inferior */}
+      {/* CAPA 04: Transición */}
+      <SceneTransition />
+
+      {/* Indicador de desplazamiento */}
       <a
+        data-scroll-indicator
         href="#potencial"
         className="
           absolute bottom-6 left-1/2
@@ -195,8 +178,9 @@ export default function HeroScene() {
 
         <span
           className="
-            flex h-10 w-10 items-center
-            justify-center rounded-full
+            flex h-10 w-10
+            items-center justify-center
+            rounded-full
             border border-[#15803D]/30
             bg-white/70 backdrop-blur-md
           "
