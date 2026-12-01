@@ -31,6 +31,7 @@ const CinematicCanvas = dynamic(
 
 export default function HeroScene() {
   const container = useRef<HTMLElement>(null);
+  const dissolveProgress = useRef(0);
 
   useMouseParallax(container);
 
@@ -62,7 +63,7 @@ export default function HeroScene() {
       media.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          createHeroTimeline(element);
+          createHeroTimeline(element, dissolveProgress);
         },
       );
 
@@ -88,7 +89,8 @@ export default function HeroScene() {
       "
     >
       {/* CAPA 01: Paisaje y personaje */}
-      <HeroLayers />
+      <HeroLayers dissolveProgress={dissolveProgress}
+/>
 
       {/* CAPA 02: Energía tridimensional */}
       <div
