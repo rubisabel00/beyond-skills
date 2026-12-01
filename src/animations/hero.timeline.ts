@@ -192,13 +192,14 @@ export function createHeroTimeline(
 
   // 10. Desvanecer las ondas de energía
   timeline.to(
-    select("[data-parallax-energy]"),
-    {
-      autoAlpha: 0,
-      duration: 0.25,
-    },
-    0.72
-  );
+  select("[data-parallax-energy]"),
+  {
+    autoAlpha: 0,
+    duration: 0.25,
+    ease: "power2.inOut",
+  },
+  0.48
+);
 
   // 11. Transición luminosa hacia escena 02
   timeline.to(

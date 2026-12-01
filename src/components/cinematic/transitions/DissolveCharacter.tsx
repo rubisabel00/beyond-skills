@@ -175,7 +175,7 @@ function CharacterPlane({
         progressRef={progressRef}
         width={width}
         height={height}
-        count={8000}
+        count={12000}
       />
 
     </group>

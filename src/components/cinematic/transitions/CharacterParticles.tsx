@@ -72,7 +72,7 @@ export default function CharacterParticles({
     },
 
     uSpread: {
-      value: 0.85,
+      value: 0.42,
     },
 
   }), []);

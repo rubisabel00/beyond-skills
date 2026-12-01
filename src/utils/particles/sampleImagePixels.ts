@@ -130,7 +130,7 @@ export function sampleImagePixels(
 
     seeds[i] = random();
 
-    sizes[i] = 1.5 + random() * 4;
+    sizes[i] = 1.15 + random() * 2.8;
   }
 
   return {

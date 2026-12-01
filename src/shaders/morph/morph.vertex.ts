@@ -47,7 +47,7 @@ export const morphVertexShader = `
     );
 
     float life = clamp(
-      age / 0.65,
+      age / 0.82,
       0.0,
       1.0
     );
@@ -56,7 +56,7 @@ export const morphVertexShader = `
     // correspondientes a zonas disueltas
     float activation = smoothstep(
       0.0,
-      0.035,
+      0.02,
       age
     );
 
@@ -74,10 +74,10 @@ export const morphVertexShader = `
       distance * 0.35;
 
     pos.y +=
-      life * (0.20 + aSeed * 0.30);
+        life * (0.08 + aSeed * 0.15);
 
     pos.x +=
-      life * 0.12;
+        life * 0.08;
 
     pos.z +=
       sin(angle) *
@@ -111,7 +111,7 @@ export const morphVertexShader = `
     // Aparición y desaparición suave
     float fade =
       1.0 - smoothstep(
-        0.65,
+        0.82,
         1.0,
         life
       );
@@ -119,6 +119,6 @@ export const morphVertexShader = `
     vAlpha =
       activation *
       fade *
-      (0.55 + aSeed * 0.45);
+      (0.75 + aSeed * 0.55);
   }
 `;
